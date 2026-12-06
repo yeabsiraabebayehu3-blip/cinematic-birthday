@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Pages</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #1e1b4b, #4c1d95, #be185d);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .container {
+      max-width: 720px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 24px;
+      padding: 30px 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+    .step-indicator {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+    .page {
+      display: none;
+    }
+    .page.active {
+      display: block;
+    }
+    h1, h2 {
+      margin-top: 0;
+    }
+    p {
+      line-height: 1.7;
+      font-size: 1.05rem;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 20px 0;
+    }
+    .photo-card {
+      background: rgba(0, 0, 0, 0.22);
+      border-radius: 16px;
+      overflow: hidden;
+      padding-bottom: 10px;
+    }
+    .photo-card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      display: block;
+    }
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 16px;
+      margin: 18px 0;
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .nav-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    button {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #prevBtn {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+    #nextBtn {
+      background: #ffffff;
+      color: #831843;
+      margin-left: auto;
+    }
+    .btn-surprise {
+      background: #f472b6;
+      color: #1e1b4b;
+      margin-top: 10px;
+    }
+    #gift-box {
+      display: none;
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.22);
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="step-text" class="step-indicator">Page 1 of 4</div>
+
+    <!-- Page 1 -->
+    <div class="page active">
+      <h1>Happy Birthday!</h1>
+      <p>
+        Dear birthday owner, I sincerely wish your new age to be one of happiness, health, peace and success!
+        Watch the memories and video by pressing the next page.
+      </p>
+    </div>
+
+    <!-- Page 2 -->
+    <div class="page">
+      <h2>Photo Memories</h2>
+      <div class="photo-grid">
+        <div class="photo-card">
+          <img src="photo1.jpg" alt="Photo1.jpg 1" />
+          <p>Memory 1</p>
+        </div>
+        <div class="photo-card">
+          <img src="photo2.jpg" alt="photo2.jpg 2" />
+          <p>Memory 2</p>
+        </div>
+        <div class="photo-card">
+          <img src="photo3.jpg" alt="Photo3.jpg 3" />
+          <p>Memory 3</p>
+        </div>
+        <div class="photo-card">
+          <img src="photo4.jpg" alt="Photo4.jpg 4" />
+          <p>Memory 4</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page 3 -->
+     <div class="page">
+      <h2>YouTube Video</h2>
+      <div class="video-wrapper">
+        <iframe
+          src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+          title="YouTube Birthday Video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+
+    <!-- Page 4 -->
+    <div class="page">
+      <h2>Final Surprise</h2>
+      <p>Click the button below to open your birthday surprise:</p>
+      <button type="button" class="btn-surprise" id="giftBtn">Open Surprise</button>
+      <div id="gift-box">
+        God bless you abundantly! Always live in joy and success!
+      </div>
+    </div>
+
+    <div class="nav-controls">
+      <button type="button" id="prevBtn">Previous Page</button>
+      <button type="button" id="nextBtn">Next Page</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      let currentPage = 0;
+      const pages = document.querySelectorAll(".page");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const stepText = document.getElementById("step-text");
+      const giftBtn = document.getElementById("giftBtn");
+      const giftBox = document.getElementById("gift-box");
+
+      function renderPage() {
+        for (let i = 0; i < pages.length; i++) {
+          if (i === currentPage) {
+            pages[i].classList.add("active");
+          } else {
+            pages[i].classList.remove("active");
+          }
+        }
+        stepText.textContent = "Page " + (currentPage + 1) + " of " + pages.length;
+        prevBtn.style.display = currentPage === 0 ? "none" : "inline-block";
+        nextBtn.textContent = currentPage === pages.length - 1 ? "Back to Start" : "Next Page";
+      }
+
+      nextBtn.addEventListener("click", function () {
+        if (currentPage < pages.length - 1) {
+          currentPage++;
+        } else {
+          currentPage = 0;
+        }
+        renderPage();
+      });
+
+      prevBtn.addEventListener("click", function () {
+        if (currentPage > 0) {
+          currentPage--;
+          renderPage();
+        }
+      });
+
+      giftBtn.addEventListener("click", function () {
+        giftBox.style.display = "block";
+      });
+
+      renderPage();
+    })();
+  </script>
+</body>
+</html>
